@@ -1,4 +1,5 @@
 (() => {
+  const googleSheetEndpoint = '';
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   if (menuButton && nav) {
@@ -83,9 +84,28 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
       const data = new FormData(form);
+      const status = document.querySelector('.form-status');
+      if (googleSheetEndpoint) {
+        const responseFrame = document.querySelector('#sheet-response');
+        if (!responseFrame) return;
+        const submitButton = form.querySelector('[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
+        responseFrame.addEventListener('load', () => {
+          if (submitButton) submitButton.disabled = false;
+          if (status) {
+            status.textContent = 'Thank you. Your enquiry has been submitted.';
+            status.style.display = 'block';
+          }
+          form.reset();
+        }, { once: true });
+        form.action = googleSheetEndpoint;
+        form.method = 'POST';
+        form.target = 'sheet-response';
+        form.submit();
+        return;
+      }
       const subject = encodeURIComponent(`Product enquiry: ${data.get('product')}`);
       const body = encodeURIComponent(`Name: ${data.get('name')}\nCompany: ${data.get('company') || 'Not provided'}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || 'Not provided'}\nProduct: ${data.get('product')}\n\nRequirements:\n${data.get('message') || 'Not provided'}`);
-      const status = document.querySelector('.form-status');
       if (status) status.style.display = 'block';
       location.href = `mailto:ajay.singh@samrdhind.com?subject=${subject}&body=${body}`;
     });

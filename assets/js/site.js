@@ -1,5 +1,5 @@
 (() => {
-  const googleSheetEndpoint = '';
+  const googleSheetEndpoint = 'https://script.google.com/macros/s/AKfycbyf45IK59c-IINe12ceRPH5mhDiV79FiHeRffkClyYsTM624d4IQg0RqutHMH6Mc7zZnA/exec';
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   if (menuButton && nav) {
